@@ -41,6 +41,11 @@ const TEMP_LOGOS: BusinessLogo[] = [
     imageUrl: "/images/logos/minuto-verde.png",
     alt: "Minuto Verde",
   },
+  {
+    id: 20,
+    imageUrl: "/images/logos/jej.png",
+    alt: "JEJ Ingeniería Consciente",
+  },
 ];
 
 export default function BussinessSection() {
