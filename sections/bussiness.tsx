@@ -10,6 +10,7 @@ interface BusinessLogo {
   imageUrl: string;
   alt: string;
   companyName?: string;
+  opaqueBackground?: boolean;
 }
 
 // Datos temporales - después reemplazar con fetch al endpoint
@@ -45,6 +46,12 @@ const TEMP_LOGOS: BusinessLogo[] = [
     id: 20,
     imageUrl: "/images/logos/jej.png",
     alt: "JEJ Ingeniería Consciente",
+  },
+  {
+    id: 21,
+    imageUrl: "/images/logos/cea.png",
+    alt: "CEA",
+    opaqueBackground: true,
   },
 ];
 
@@ -107,12 +114,20 @@ export default function BussinessSection() {
                   key={`${logo.id}-${index}`}
                   className="embla__slide min-w-0 flex-[0_0_25%] pl-6 md:flex-[0_0_20%]"
                 >
-                  <div className="relative aspect-3/2 overflow-hidden rounded-lg p-4">
+                  <div
+                    className={`relative aspect-3/2 overflow-hidden rounded-lg p-4${
+                      logo.opaqueBackground ? " isolate bg-darkBlue" : ""
+                    }`}
+                  >
                     <Image
                       src={logo.imageUrl}
                       alt={logo.alt}
                       fill
-                      className="object-contain brightness-0 invert"
+                      className={
+                        logo.opaqueBackground
+                          ? "object-contain mix-blend-screen grayscale invert brightness-200"
+                          : "object-contain brightness-0 invert"
+                      }
                       sizes="20vw"
                     />
                   </div>
